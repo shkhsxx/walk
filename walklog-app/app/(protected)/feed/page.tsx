@@ -4,13 +4,28 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { supabase } from "@/lib/supabaseClient";
-import type { WalkRecord } from "@/lib/types";
-import { moodBg, moodText } from "@/lib/moodColors";
+import { MOODS, type WalkRecord } from "@/lib/types";
+import { moodBg, moodSeg, moodText } from "@/lib/moodColors";
+
+// getPublicUrl()이 만드는 URL(`.../object/public/photos/<path>`)에서
+// Storage 삭제에 필요한 경로만 뽑아낸다.
+function storagePathFromPhotoUrl(photoUrl: string): string | null {
+  const marker = "/object/public/photos/";
+  const idx = photoUrl.indexOf(marker);
+  if (idx === -1) return null;
+  return photoUrl.slice(idx + marker.length);
+}
 
 export default function FeedPage() {
   const [records, setRecords] = useState<WalkRecord[] | null>(null);
   const [error, setError] = useState("");
   const [detailId, setDetailId] = useState<string | null>(null);
+  const [mode, setMode] = useState<"view" | "edit" | "confirmDelete">("view");
+  const [draftCaption, setDraftCaption] = useState("");
+  const [draftTagsText, setDraftTagsText] = useState("");
+  const [draftMood, setDraftMood] = useState<WalkRecord["mood"]>(MOODS[0]);
+  const [busy, setBusy] = useState(false);
+  const [detailError, setDetailError] = useState("");
   const router = useRouter();
 
   useEffect(() => {
@@ -33,6 +48,72 @@ export default function FeedPage() {
   }
 
   const detail = records?.find((r) => r.id === detailId) ?? null;
+
+  function openDetail(r: WalkRecord) {
+    setDetailId(r.id);
+    setMode("view");
+    setDetailError("");
+  }
+
+  function closeDetail() {
+    setDetailId(null);
+    setMode("view");
+    setDetailError("");
+  }
+
+  function startEdit() {
+    if (!detail) return;
+    setDraftCaption(detail.caption);
+    setDraftTagsText(detail.tags.join(", "));
+    setDraftMood(detail.mood);
+    setDetailError("");
+    setMode("edit");
+  }
+
+  async function handleSaveEdit() {
+    if (!detail) return;
+    setBusy(true);
+    setDetailError("");
+    const tags = draftTagsText
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const { error: updateError } = await supabase
+      .from("walk_records")
+      .update({ caption: draftCaption, tags, mood: draftMood })
+      .eq("id", detail.id);
+    setBusy(false);
+    if (updateError) {
+      setDetailError(updateError.message);
+      return;
+    }
+    setRecords(
+      (prev) =>
+        prev?.map((r) =>
+          r.id === detail.id ? { ...r, caption: draftCaption, tags, mood: draftMood } : r
+        ) ?? null
+    );
+    setMode("view");
+  }
+
+  async function handleDelete() {
+    if (!detail) return;
+    setBusy(true);
+    setDetailError("");
+    const { error: deleteError } = await supabase.from("walk_records").delete().eq("id", detail.id);
+    if (deleteError) {
+      setBusy(false);
+      setDetailError(deleteError.message);
+      return;
+    }
+    const path = storagePathFromPhotoUrl(detail.photo_url);
+    if (path) {
+      await supabase.storage.from("photos").remove([path]);
+    }
+    setBusy(false);
+    setRecords((prev) => prev?.filter((r) => r.id !== detail.id) ?? null);
+    closeDetail();
+  }
 
   return (
     <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
@@ -87,7 +168,7 @@ export default function FeedPage() {
             {records.map((r) => (
               <div
                 key={r.id}
-                onClick={() => setDetailId(r.id)}
+                onClick={() => openDetail(r)}
                 style={{
                   width: "100%",
                   aspectRatio: "1",
@@ -134,38 +215,160 @@ export default function FeedPage() {
             zIndex: 30,
           }}
         >
-          <div style={{ padding: "54px 20px 0", flexShrink: 0 }}>
-            <button className="link-btn" style={{ fontSize: 14 }} onClick={() => setDetailId(null)}>
+          <div
+            style={{
+              padding: "54px 20px 0",
+              flexShrink: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <button className="link-btn" style={{ fontSize: 14 }} onClick={closeDetail}>
               ← 목록으로
             </button>
+            {mode === "view" && (
+              <div style={{ display: "flex", gap: 14 }}>
+                <button className="link-btn" style={{ fontSize: 13 }} onClick={startEdit}>
+                  수정
+                </button>
+                <button
+                  className="link-btn"
+                  style={{ fontSize: 13, color: "var(--danger)" }}
+                  onClick={() => setMode("confirmDelete")}
+                >
+                  삭제
+                </button>
+              </div>
+            )}
           </div>
+
           <div style={{ flex: 1, overflow: "auto", padding: "16px 20px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ width: "100%", aspectRatio: "1", borderRadius: 18, overflow: "hidden", position: "relative" }}>
               <Image src={detail.photo_url} alt={detail.caption} fill sizes="480px" style={{ objectFit: "cover" }} />
             </div>
-            <div style={{ fontSize: 16, color: "var(--ink)", lineHeight: 1.5 }}>{detail.caption}</div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span
-                style={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                  padding: "4px 11px",
-                  borderRadius: 999,
-                  background: moodBg(detail.mood),
-                  color: moodText(detail.mood),
-                }}
-              >
-                {detail.mood}
-              </span>
-              <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>{formatDate(detail.captured_at)}</span>
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {detail.tags.map((t) => (
-                <span key={t} className="chip">
-                  #{t}
-                </span>
-              ))}
-            </div>
+
+            {mode === "confirmDelete" && (
+              <div className="card" style={{ textAlign: "center" }}>
+                <p style={{ margin: "0 0 14px", fontSize: 14, color: "var(--ink)" }}>
+                  이 기록을 삭제할까요? 되돌릴 수 없어요.
+                </p>
+                <div style={{ display: "flex", gap: 10 }}>
+                  <button
+                    className="btn secondary"
+                    style={{ flex: 1 }}
+                    onClick={() => setMode("view")}
+                    disabled={busy}
+                  >
+                    취소
+                  </button>
+                  <button
+                    className="btn"
+                    style={{ flex: 1, background: "var(--danger)" }}
+                    onClick={handleDelete}
+                    disabled={busy}
+                  >
+                    {busy ? "삭제 중..." : "삭제하기"}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {mode === "edit" ? (
+              <>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div className="field-label">AI 캡션</div>
+                  <textarea
+                    rows={2}
+                    className="input"
+                    value={draftCaption}
+                    onChange={(e) => setDraftCaption(e.target.value)}
+                    style={{ resize: "none" }}
+                  />
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div className="field-label">AI 태그</div>
+                  <input
+                    type="text"
+                    className="input"
+                    value={draftTagsText}
+                    onChange={(e) => setDraftTagsText(e.target.value)}
+                  />
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  <div className="field-label">무드 선택</div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {MOODS.map((m) => {
+                      const selected = draftMood === m;
+                      return (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => setDraftMood(m)}
+                          style={{
+                            padding: "8px 14px",
+                            borderRadius: 999,
+                            border: `1.5px solid ${moodText(m)}`,
+                            background: selected ? moodSeg(m) : "transparent",
+                            color: selected ? "white" : moodText(m),
+                            fontSize: 13,
+                            fontWeight: 600,
+                            cursor: "pointer",
+                            fontFamily: "inherit",
+                          }}
+                        >
+                          {m}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {detailError && <p className="error-text">{detailError}</p>}
+
+                <div style={{ display: "flex", gap: 10 }}>
+                  <button
+                    className="btn secondary"
+                    style={{ flex: 1 }}
+                    onClick={() => setMode("view")}
+                    disabled={busy}
+                  >
+                    취소
+                  </button>
+                  <button className="btn" style={{ flex: 2 }} onClick={handleSaveEdit} disabled={busy}>
+                    {busy ? "저장 중..." : "저장"}
+                  </button>
+                </div>
+              </>
+            ) : (
+              mode === "view" && (
+                <>
+                  <div style={{ fontSize: 16, color: "var(--ink)", lineHeight: 1.5 }}>{detail.caption}</div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 700,
+                        padding: "4px 11px",
+                        borderRadius: 999,
+                        background: moodBg(detail.mood),
+                        color: moodText(detail.mood),
+                      }}
+                    >
+                      {detail.mood}
+                    </span>
+                    <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>{formatDate(detail.captured_at)}</span>
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {detail.tags.map((t) => (
+                      <span key={t} className="chip">
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )
+            )}
           </div>
         </div>
       )}
