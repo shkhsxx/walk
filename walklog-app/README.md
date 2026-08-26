@@ -3,8 +3,20 @@
 산책 중 마주친 장면을 찍으면 Gemini Vision이 감성 캡션·태그·무드를 자동으로 붙이고,
 Supabase에 저장되어 피드/지도/대시보드로 볼 수 있는 PWA입니다.
 
+- **저장소**: <https://github.com/shkhsxx/walk>
+- **배포**: <https://walklog-app.vercel.app>
+
 연동은 **Gemini Vision + Supabase** 두 가지만 사용합니다. 지도는 API 키가 필요 없는
-OpenStreetMap(Leaflet)을 사용합니다.
+Leaflet + OpenStreetMap 데이터(CartoDB의 라벨 없는 단색 톤 타일)를 사용합니다.
+
+> 이 저장소(`walk`) 루트에는 앱 코드가 든 **`walklog-app/`** 폴더와 함께 기획 참고
+> 문서(`WALK-APP-PRD.md`, 디자인 목업, PRD 원본)가 같이 들어 있습니다. 아래 명령어는
+> 모두 `walklog-app/` 안에서 실행하는 기준입니다.
+>
+> ```bash
+> git clone https://github.com/shkhsxx/walk.git
+> cd walk/walklog-app
+> ```
 
 ## 1. Supabase 설정
 
@@ -55,9 +67,17 @@ npm run dev
 
 ## 5. Vercel 배포
 
-1. 이 저장소를 GitHub에 올리고 Vercel에서 Import 합니다.
+**현재 <https://walklog-app.vercel.app> 에 배포되어 있습니다** (Vercel 프로젝트 `shkhsxx/walklog-app`,
+GitHub 저장소는 위 `walk`와 연결되어 있지 않은 CLI 직접 배포 — 로컬에서 `vercel --prod`로 갱신).
+
+같은 코드를 새로 배포하려면:
+
+1. Vercel에서 이 저장소(`walklog-app/` 폴더를 Root Directory로 지정)를 Import 하거나,
+   `walklog-app/` 안에서 `vercel --prod`를 직접 실행합니다.
 2. Vercel 프로젝트 **Settings > Environment Variables**에 위 4개 환경 변수를 그대로 등록합니다.
-   (`GEMINI_API_KEY`는 여기에도 반드시 서버 변수로만 등록 — `NEXT_PUBLIC_` 접두사 금지)
+   (`GEMINI_API_KEY`는 서버 변수로만, `NEXT_PUBLIC_` 접두사가 붙은 두 값은 Sensitive가 아닌
+   일반 값으로 등록해야 합니다 — Vercel이 `NEXT_PUBLIC_` 값은 어차피 브라우저에 노출되므로
+   Sensitive 저장을 막습니다.)
 3. 배포하면 `app/api/analyze-photo/route.ts`는 자동으로 **Vercel 서버리스 함수**로 동작합니다.
    브라우저는 이 API만 호출하고, Gemini 키는 브라우저로 전혀 노출되지 않습니다.
 4. 배포 도메인을 Supabase Authentication URL Configuration에도 추가해야 회원가입 확인 메일의
