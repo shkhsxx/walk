@@ -1,0 +1,301 @@
+:root {
+  --bg: oklch(93% 0.006 90);
+  --card: oklch(99% 0.004 90);
+  --card-alt: oklch(97% 0.008 90);
+  --ink: oklch(24% 0.012 90);
+  --ink-soft: oklch(54% 0.012 90);
+  --line: oklch(90% 0.007 90);
+  --line-light: oklch(88% 0.007 90);
+  --moss: oklch(45% 0.1 150);
+  --moss-dark: oklch(38% 0.1 150);
+  --danger: oklch(50% 0.15 25);
+  --radius: 20px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", -apple-system,
+    sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 54px 20px 100px;
+  position: relative;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 4px 0 18px;
+  color: var(--ink);
+}
+
+.card {
+  background: var(--card);
+  border: none;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--moss);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:active {
+  opacity: 0.85;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.secondary {
+  background: none;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1.5px solid var(--line);
+}
+
+.input,
+textarea.input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.input:focus,
+textarea.input:focus {
+  border-color: var(--moss);
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.helper-text {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+.error-text {
+  font-size: 13px;
+  color: var(--danger);
+  margin-top: 6px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card-alt);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 0 6px 6px 0;
+}
+
+.mood-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* bottom nav */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: oklch(99% 0.004 90 / 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px 6px calc(env(safe-area-inset-bottom, 0px) + 14px);
+}
+
+.bottom-nav a {
+  flex: 1;
+  text-align: center;
+  padding: 6px 0;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bottom-nav a.active {
+  color: var(--moss);
+  font-weight: 700;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.top-bar h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.center-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--moss);
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner.lg {
+  width: 60px;
+  height: 60px;
+  border-width: 4px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wr-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-soft);
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+/* 지도 타일을 단색 톤으로 눌러서 무드색 핀이 더 도드라지게 한다.
+   마커/팝업은 별도 pane이라 이 필터의 영향을 받지 않는다. */
+.leaflet-tile-pane {
+  filter: grayscale(1) brightness(1.06) contrast(0.9);
+}
+
+/* leaflet popup — 산책_app 디자인의 핀 팝업 카드 스타일과 맞춘다 */
+.walklog-popup .leaflet-popup-content-wrapper {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  padding: 2px;
+}
+
+.walklog-popup .leaflet-popup-content {
+  margin: 10px;
+}
+
+.walklog-popup .leaflet-popup-tip {
+  background: var(--card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .pulse-dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:oklch(93% 0.006 90);font-family:'Noto Sans KR',system-ui,sans-serif}
+a{color:oklch(45% 0.1 150)}
+a:hover{color:oklch(38% 0.1 150)}
+@keyframes wr-spin{to{transform:rotate(360deg)}}
+@keyframes wr-pulse{0%,100%{opacity:0.35}50%{opacity:1}}
+textarea,input{font-family:'Noto Sans KR',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:36px 20px;box-sizing:border-box;">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ isDark }}" hint-size="402,874">
+<div style="height:100%;display:flex;flex-direction:column;background:oklch(97% 0.008 90);position:relative;overflow:hidden;">
+
+<sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:oklch(45% 0.1 150);">
+<div style="width:88px;height:88px;border-radius:26px;background:oklch(97% 0.008 90);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,0.28);">
+<span style="font-size:38px;font-weight:800;color:oklch(45% 0.1 150);">산</span>
+</div>
+<div style="color:oklch(98% 0.006 90);font-size:22px;font-weight:700;letter-spacing:0.3px;">산책기록</div>
+<div style="color:oklch(98% 0.006 90 / 0.65);font-size:13px;">오늘의 산책, 한 장으로 남기기</div>
+<div style="display:flex;gap:7px;margin-top:6px;">
+<div style="width:6px;height:6px;border-radius:50%;background:white;animation:wr-pulse 1.2s ease-in-out infinite;animation-delay:0s;"></div>
+<div style="width:6px;height:6px;border-radius:50%;background:white;animation:wr-pulse 1.2s ease-in-out infinite;animation-delay:0.15s;"></div>
+<div style="width:6px;height:6px;border-radius:50%;background:white;animation:wr-pulse 1.2s ease-in-out infinite;animation-delay:0.3s;"></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:54px 24px 28px;box-sizing:border-box;">
+<div style="display:flex;justify-content:flex-end;">
+<button style="border:none;background:none;color:oklch(54% 0.012 90);font-size:13px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;padding:6px;" onClick="{{ skipOnboarding }}">건너뛰기</button>
+</div>
+
+<sc-if value="{{ isSlide0 }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;">
+<div style="position:relative;width:104px;height:104px;">
+<div style="position:absolute;inset:0;border-radius:46% 54% 58% 42% / 56% 44% 56% 44%;background:oklch(93% 0.03 150);"></div>
+<div style="position:absolute;top:32px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:oklch(99% 0.004 90);border:4px solid oklch(45% 0.1 150);"></div>
+<div style="position:absolute;top:32px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:oklch(93% 0.03 150);"></div>
+<div style="position:absolute;top:18px;left:24px;width:16px;height:9px;border-radius:3px;background:oklch(45% 0.1 150);"></div>
+<div style="position:absolute;top:12px;right:14px;width:9px;height:9px;background:oklch(58% 0.11 20);transform:rotate(45deg);border-radius:2px;"></div>
+<div style="position:absolute;bottom:10px;left:16px;width:6px;height:6px;border-radius:50%;background:oklch(70% 0.06 145 / 0.6);"></div>
+</div>
+<div style="font-size:20px;font-weight:700;color:oklch(24% 0.012 90);">마주친 순간을 사진으로</div>
+<div style="font-size:14px;color:oklch(54% 0.012 90);line-height:1.5;max-width:260px;">산책 중 마음이 가는 장면을 사진 한 장으로 남겨보세요</div>
+</div>
+</sc-if>
+<sc-if value="{{ isSlide1 }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;">
+<div style="position:relative;width:104px;height:104px;border-radius:54% 46% 44% 56% / 44% 56% 44% 56%;background:oklch(93% 0.045 20);display:flex;align-items:center;justify-content:center;">
+<div style="width:38px;height:38px;background:oklch(58% 0.11 20);transform:rotate(45deg);border-radius:8px;position:relative;">
+<div style="position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:oklch(99% 0.004 90);border:2.5px solid oklch(58% 0.11 20);"></div>
+</div>
+<div style="position:absolute;top:16px;right:16px;width:8px;height:8px;background:oklch(45% 0.1 150);transform:rotate(45deg);border-radius:2px;"></div>
+<div style="position:absolute;bottom:14px;left:18px;width:6px;height:6px;border-radius:50%;background:oklch(70% 0.1 20 / 0.6);"></div>
+</div>
+<div style="font-size:20px;font-weight:700;color:oklch(24% 0.012 90);">AI가 대신 기록해요</div>
+<div style="font-size:14px;color:oklch(54% 0.012 90);line-height:1.5;max-width:260px;">감성 캡션과 태그, 무드를 AI가 자동으로 붙여드려요</div>
+</div>
+</sc-if>
+<sc-if value="{{ isSlide2 }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;">
+<div style="width:104px;height:104px;border-radius:44% 56% 52% 48% / 58% 42% 58% 42%;background:oklch(93% 0.045 235);display:flex;align-items:center;justify-content:center;position:relative;">
+<div style="width:44px;height:44px;border-radius:50%;background:oklch(58% 0.12 235);"></div>
+<div style="position:absolute;width:16px;height:16px;border-radius:50%;background:oklch(99% 0.004 90);"></div>
+<div style="position:absolute;bottom:22px;left:26px;width:6px;height:6px;border-radius:50%;background:oklch(70% 0.09 235 / 0.7);"></div>
+<div style="position:absolute;bottom:16px;left:36px;width:5px;height:5px;border-radius:50%;background:oklch(70% 0.09 235 / 0.5);"></div>
+<div style="position:absolute;top:16px;right:18px;width:8px;height:8px;background:oklch(58% 0.11 20);transform:rotate(45deg);border-radius:2px;"></div>
+</div>
+<div style="font-size:20px;font-weight:700;color:oklch(24% 0.012 90);">나만의 동네 지도</div>
+<div style="font-size:14px;color:oklch(54% 0.012 90);line-height:1.5;max-width:260px;">찍은 장소가 지도 위에 쌓이고, 대시보드에서 패턴을 확인해요</div>
+</div>
+</sc-if>
+
+<div style="display:flex;flex-direction:column;gap:20px;align-items:center;">
+<div style="display:flex;gap:7px;">
+<div style="width:{{ dot0Size }}px;height:6px;border-radius:4px;background:{{ dot0Color }};"></div>
+<div style="width:{{ dot1Size }}px;height:6px;border-radius:4px;background:{{ dot1Color }};"></div>
+<div style="width:{{ dot2Size }}px;height:6px;border-radius:4px;background:{{ dot2Color }};"></div>
+</div>
+<sc-if value="{{ isLastSlide }}" hint-placeholder-val="{{ false }}">
+<button style="width:100%;padding:15px;border:none;border-radius:999px;background:oklch(45% 0.1 150);color:white;font-size:15px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;" onClick="{{ finishOnboarding }}">시작하기</button>
+</sc-if>
+<sc-if value="{{ isNotLastSlide }}" hint-placeholder-val="{{ false }}">
+<button style="width:100%;padding:15px;border:none;border-radius:999px;background:oklch(45% 0.1 150);color:white;font-size:15px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;" onClick="{{ goOnboardNext }}">다음</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+
+<div style="padding:54px 20px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+<div style="font-size:20px;font-weight:700;color:oklch(24% 0.012 90);">{{ tabTitle }}</div>
+</div>
+
+<sc-if value="{{ isFeedTab }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ isFeedEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;">
+<div style="position:relative;width:140px;height:140px;">
+<div style="position:absolute;inset:0;border-radius:46% 54% 58% 42% / 56% 44% 56% 44%;background:oklch(93% 0.03 150);"></div>
+<div style="position:absolute;top:46px;left:50%;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:oklch(99% 0.004 90);border:5px solid oklch(45% 0.1 150);"></div>
+<div style="position:absolute;top:46px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:oklch(93% 0.03 150);"></div>
+<div style="position:absolute;top:28px;left:34px;width:22px;height:12px;border-radius:4px;background:oklch(45% 0.1 150);"></div>
+<div style="position:absolute;top:14px;right:20px;width:11px;height:11px;background:oklch(58% 0.11 20);transform:rotate(45deg);border-radius:2px;"></div>
+<div style="position:absolute;bottom:20px;left:20px;width:8px;height:8px;border-radius:50%;background:oklch(70% 0.1 235 / 0.6);"></div>
+<div style="position:absolute;bottom:36px;left:10px;width:5px;height:5px;border-radius:50%;background:oklch(70% 0.1 20 / 0.6);"></div>
+</div>
+<div style="font-size:16px;font-weight:700;color:oklch(24% 0.012 90);">지금 첫 기록을 남겨보세요</div>
+<div style="font-size:13px;color:oklch(54% 0.012 90);line-height:1.5;max-width:220px;">산책하다 마주친 장면을 사진 한 장으로 담아보세요</div>
+<button style="margin-top:6px;padding:12px 22px;border:none;border-radius:999px;background:oklch(45% 0.1 150);color:white;font-size:14px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;" onClick="{{ goRecord }}">첫 기록 남기기</button>
+</div>
+</sc-if>
+<sc-if value="{{ isFeedNotEmpty }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;overflow:auto;padding:0 20px 20px;position:relative;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+<sc-for list="{{ feedRecords }}" as="rec" hint-placeholder-count="4">
+<div style="width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04), 0 10px 24px rgba(0,0,0,0.06);cursor:pointer;position:relative;" onClick="{{ rec.openDetail }}">
+<image-slot id="{{ rec.photoSlotId }}" shape="rect" placeholder="산책 사진"></image-slot>
+<span style="position:absolute;bottom:8px;left:8px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:{{ rec.moodBg }};color:{{ rec.moodText }};">{{ rec.mood }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ feedDetail }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:oklch(99% 0.004 90);display:flex;flex-direction:column;">
+<div style="padding:54px 20px 0;flex-shrink:0;">
+<button style="border:none;background:none;color:oklch(54% 0.012 90);font-size:14px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;padding:0;" onClick="{{ closeFeedDetail }}">← 목록으로</button>
+</div>
+<div style="flex:1;overflow:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px;">
+<div style="width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;"><image-slot id="{{ feedDetail.photoSlotId }}" shape="rect" placeholder="산책 사진"></image-slot></div>
+<div style="font-size:16px;color:oklch(24% 0.012 90);line-height:1.5;">{{ feedDetail.caption }}</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<span style="font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:{{ feedDetail.moodBg }};color:{{ feedDetail.moodText }};">{{ feedDetail.mood }}</span>
+<span style="font-size:12px;color:oklch(54% 0.012 90);">{{ feedDetail.date }}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;">
+<sc-for list="{{ feedDetail.tags }}" as="tag" hint-placeholder-count="3">
+<span style="font-size:12px;color:oklch(54% 0.012 90);background:oklch(95% 0.006 90);padding:4px 10px;border-radius:999px;">#{{ tag }}</span>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isMapTab }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;position:relative;overflow:hidden;background:oklch(94% 0.015 130) repeating-linear-gradient(0deg, oklch(90% 0.015 130) 0px, oklch(90% 0.015 130) 1px, transparent 1px, transparent 26px), repeating-linear-gradient(90deg, oklch(90% 0.015 130) 0px, oklch(90% 0.015 130) 1px, transparent 1px, transparent 26px);">
+<div style="position:absolute;top:10px;left:10px;font-family:ui-monospace,monospace;font-size:10px;color:oklch(45% 0.015 130 / 0.7);background:oklch(99% 0.004 90 / 0.7);padding:4px 8px;border-radius:6px;">지도 자리표시 · Leaflet + OpenStreetMap</div>
+<sc-for list="{{ pins }}" as="pin" hint-placeholder-count="4">
+<div style="position:absolute;left:{{ pin.mapX }}%;top:{{ pin.mapY }}%;transform:translate(-50%,-100%);cursor:pointer;" onClick="{{ pin.onSelect }}">
+<div style="width:22px;height:22px;border-radius:50%;background:{{ pin.pinColor }};border:2.5px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;">
+<div style="width:6px;height:6px;border-radius:50%;background:white;"></div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ selectedPinRecord }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:16px;right:16px;bottom:16px;background:oklch(99% 0.004 90);border-radius:16px;padding:12px;display:flex;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,0.18);">
+<div style="width:60px;height:60px;border-radius:12px;flex-shrink:0;"><image-slot id="{{ selectedPinRecord.photoSlotId }}" shape="rounded" radius="12" placeholder="사진"></image-slot></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;">
+<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:{{ selectedPinRecord.moodBg }};color:{{ selectedPinRecord.moodText }};width:fit-content;">{{ selectedPinRecord.mood }}</span>
+<div style="font-size:13px;color:oklch(24% 0.012 90);line-height:1.35;">{{ selectedPinRecord.caption }}</div>
+</div>
+<button style="border:none;background:none;color:oklch(54% 0.012 90);font-size:16px;cursor:pointer;align-self:flex-start;" onClick="{{ closePinPopup }}">✕</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDashboardTab }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow:auto;padding:0 20px 24px;display:flex;flex-direction:column;gap:20px;">
+<div style="background:oklch(99% 0.004 90);border:none;border-radius:20px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.04), 0 10px 24px rgba(0,0,0,0.06);">
+<div style="font-size:13px;font-weight:700;color:oklch(54% 0.012 90);margin-bottom:10px;">태그 워드클라우드</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center;line-height:1.5;row-gap:14px;">
+<sc-for list="{{ tagCloud }}" as="t" hint-placeholder-count="6">
+<span style="font-size:{{ t.size }}px;font-weight:{{ t.weight }};color:{{ t.color }};line-height:1.3;display:inline-block;">#{{ t.text }}</span>
+</sc-for>
+</div>
+</div>
+<div style="background:oklch(99% 0.004 90);border:none;border-radius:20px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.04), 0 10px 24px rgba(0,0,0,0.06);">
+<div style="font-size:13px;font-weight:700;color:oklch(54% 0.012 90);margin-bottom:14px;">요일별 기록 수</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;height:110px;gap:8px;">
+<sc-for list="{{ weekdayBars }}" as="d" hint-placeholder-count="7">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;">
+<div style="font-size:11px;color:oklch(54% 0.012 90);">{{ d.count }}</div>
+<div style="width:100%;height:{{ d.heightPct }}%;min-height:4px;background:oklch(45% 0.1 150);border-radius:5px 5px 2px 2px;"></div>
+<div style="font-size:11px;color:oklch(54% 0.012 90);">{{ d.day }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background:oklch(99% 0.004 90);border:none;border-radius:20px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.04), 0 10px 24px rgba(0,0,0,0.06);">
+<div style="font-size:13px;font-weight:700;color:oklch(54% 0.012 90);margin-bottom:14px;">무드 분포</div>
+<div style="display:flex;gap:20px;align-items:center;">
+<div style="width:120px;height:120px;border-radius:50%;background:{{ donutGradient }};flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+<div style="width:68px;height:68px;border-radius:50%;background:oklch(99% 0.004 90);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:oklch(24% 0.012 90);">{{ totalCount }}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+<sc-for list="{{ moodLegend }}" as="m" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:oklch(24% 0.012 90);">
+<div style="width:9px;height:9px;border-radius:50%;background:{{ m.color }};flex-shrink:0;"></div>
+<div style="flex:1;">{{ m.mood }}</div>
+<div style="color:oklch(54% 0.012 90);">{{ m.pct }}%</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRecordTab }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow:auto;display:flex;flex-direction:column;">
+
+<sc-if value="{{ isRecordStart }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;">
+<div style="font-size:14px;color:oklch(54% 0.012 90);">이 순간을 사진 한 장으로 남겨보세요</div>
+<div style="display:flex;flex-direction:column;gap:12px;width:100%;">
+<button style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;border:1.5px solid oklch(90% 0.007 90);background:oklch(99% 0.004 90);cursor:pointer;text-align:left;" onClick="{{ chooseCapture }}">
+<div style="position:relative;width:44px;height:44px;flex-shrink:0;">
+<div style="position:absolute;inset:0;border-radius:12px;background:oklch(93% 0.03 150);"></div>
+<div style="position:absolute;top:13px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:oklch(99% 0.004 90);border:3px solid oklch(45% 0.1 150);"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px;">
+<div style="font-size:15px;font-weight:700;color:oklch(24% 0.012 90);">카메라로 촬영</div>
+<div style="font-size:12px;color:oklch(54% 0.012 90);">즉시 촬영해서 기록하기</div>
+</div>
+</button>
+<button style="display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;border:1.5px solid oklch(90% 0.007 90);background:oklch(99% 0.004 90);cursor:pointer;text-align:left;" onClick="{{ chooseGallery }}">
+<div style="width:44px;height:44px;border-radius:12px;background:oklch(93% 0.045 235);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+<div style="width:18px;height:18px;background:oklch(58% 0.12 235);transform:rotate(45deg);border-radius:4px;"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px;">
+<div style="font-size:15px;font-weight:700;color:oklch(24% 0.012 90);">갤러리에서 선택</div>
+<div style="font-size:12px;color:oklch(54% 0.012 90);">이미 찍어둔 사진 선택하기</div>
+</div>
+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRecordProcessing }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;">
+<div style="width:60px;height:60px;border-radius:50%;border:4px solid oklch(90% 0.05 150);border-top-color:oklch(45% 0.1 150);animation:wr-spin 0.9s linear infinite;"></div>
+<div style="font-size:14px;color:oklch(24% 0.012 90);font-weight:600;">{{ processingText }}</div>
+<div style="display:flex;gap:6px;">
+<div style="width:7px;height:7px;border-radius:50%;background:{{ pDot0 }};"></div>
+<div style="width:7px;height:7px;border-radius:50%;background:{{ pDot1 }};"></div>
+<div style="width:7px;height:7px;border-radius:50%;background:{{ pDot2 }};"></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRecordResult }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px;">
+<div style="width:100%;height:200px;border-radius:16px;overflow:hidden;"><image-slot id="draft-photo" shape="rect" placeholder="산책 사진을 여기로 드래그"></image-slot></div>
+<div style="display:flex;flex-direction:column;gap:6px;">
+<div style="font-size:12px;font-weight:700;color:oklch(54% 0.012 90);">AI 캡션</div>
+<textarea rows="2" value="{{ draftCaption }}" onChange="{{ setDraftCaption }}" style="resize:none;padding:12px;border-radius:12px;border:1.5px solid oklch(90% 0.007 90);font-size:14px;color:oklch(24% 0.012 90);outline:none;box-sizing:border-box;line-height:1.4;"></textarea>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;">
+<div style="font-size:12px;font-weight:700;color:oklch(54% 0.012 90);">AI 태그</div>
+<input type="text" value="{{ draftTagsText }}" onChange="{{ setDraftTags }}" style="padding:12px;border-radius:12px;border:1.5px solid oklch(90% 0.007 90);font-size:14px;color:oklch(24% 0.012 90);outline:none;box-sizing:border-box;">
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<div style="font-size:12px;font-weight:700;color:oklch(54% 0.012 90);">무드 선택</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<sc-for list="{{ moodOptions }}" as="m" hint-placeholder-count="5">
+<button style="padding:8px 14px;border-radius:999px;border:1.5px solid {{ m.border }};background:{{ m.bg }};color:{{ m.text }};font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans KR',sans-serif;" onClick="{{ m.onSelect }}">{{ m.mood }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;gap:10px;margin-top:6px;">
+<button style="flex:1;padding:14px;border-radius:999px;border:1.5px solid oklch(90% 0.007 90);background:none;color:oklch(24% 0.012 90);font-size:14px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;" onClick="{{ retake }}">다시 찍기</button>
+<button style="flex:2;padding:14px;border-radius:999px;border:none;background:oklch(45% 0.1 150);color:white;font-size:14px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;" onClick="{{ saveRecord }}">저장</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<div style="flex-shrink:0;display:flex;align-items:center;border-top:1px solid oklch(90% 0.007 90);background:oklch(99% 0.004 90 / 0.92);padding:8px 6px 22px;">
+<button style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:none;cursor:pointer;padding:6px 0;" onClick="{{ goFeed }}">
+<div style="display:flex;flex-direction:column;gap:3px;width:20px;">
+<div style="height:3px;border-radius:2px;background:{{ feedColor }};"></div>
+<div style="height:3px;border-radius:2px;background:{{ feedColor }};"></div>
+<div style="height:3px;border-radius:2px;background:{{ feedColor }};width:65%;"></div>
+</div>
+<sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}"><span style="font-size:10.5px;color:{{ feedColor }};font-weight:600;">피드</span></sc-if>
+</button>
+<button style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:none;cursor:pointer;padding:6px 0;" onClick="{{ goMap }}">
+<div style="position:relative;width:20px;height:20px;display:flex;align-items:center;justify-content:center;">
+<div style="width:18px;height:18px;border-radius:50%;background:{{ mapColor }};"></div>
+<div style="position:absolute;width:6px;height:6px;border-radius:50%;background:oklch(99% 0.004 90);"></div>
+</div>
+<sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}"><span style="font-size:10.5px;color:{{ mapColor }};font-weight:600;">지도</span></sc-if>
+</button>
+<button style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:none;cursor:pointer;padding:6px 0;" onClick="{{ goRecord }}">
+<div style="position:relative;width:20px;height:20px;">
+<div style="position:absolute;inset:0;border-radius:6px;background:{{ recordColor }};"></div>
+<div style="position:absolute;top:6px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:oklch(99% 0.004 90);"></div>
+</div>
+<sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}"><span style="font-size:10.5px;color:{{ recordColor }};font-weight:600;">기록하기</span></sc-if>
+</button>
+<button style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:none;cursor:pointer;padding:6px 0;" onClick="{{ goDashboard }}">
+<div style="display:flex;align-items:flex-end;gap:3px;height:18px;">
+<div style="width:4px;height:8px;border-radius:1px;background:{{ dashColor }};"></div>
+<div style="width:4px;height:16px;border-radius:1px;background:{{ dashColor }};"></div>
+<div style="width:4px;height:12px;border-radius:1px;background:{{ dashColor }};"></div>
+</div>
+<sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}"><span style="font-size:10.5px;color:{{ dashColor }};font-weight:600;">대시보드</span></sc-if>
+</button>
+</div>
+</sc-if>
+
+</div>
+</x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: {&quot;width&quot;: 480, &quot;height&quot;: 950},
+  &quot;entryScreen&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;스플래시부터&quot;, &quot;options&quot;: [&quot;스플래시부터&quot;, &quot;피드부터&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;데모&quot;},
+  &quot;seedSampleRecords&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;데모&quot;},
+  &quot;bottomNavLabels&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;UI&quot;},
+  &quot;moodBadgeStyle&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;채움&quot;, &quot;options&quot;: [&quot;채움&quot;, &quot;윤곽&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;UI&quot;}
+}">
+const MOOD_ORDER = ['평온', '설렘', '그리움', '활기', '쓸쓸함'];
+const MOOD_HUE = { '평온': 145, '설렘': 20, '그리움': 270, '활기': 45, '쓸쓸함': 235 };
+const WEEKDAY_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
+const PROCESSING_LABELS = ['위치 확인 중…', '이미지 준비 중…', 'AI 분석 중…'];
+
+function moodBg(m) { return 'oklch(93% 0.045 ' + MOOD_HUE[m] + ')'; }
+function moodTextColor(m) { return 'oklch(38% 0.09 ' + MOOD_HUE[m] + ')'; }
+function moodPin(m) { return 'oklch(58% 0.12 ' + MOOD_HUE[m] + ')'; }
+function moodSeg(m) { return 'oklch(62% 0.1 ' + MOOD_HUE[m] + ')'; }
+
+const SAMPLE_RECORDS = [
+  { id: 1, caption: '골목 끝에서 마주친 노을, 오늘 하루도 그만하면 됐다', tags: ['노을', '골목', '하루끝'], mood: '평온', day: 0, date: '8/17(월)', mapX: 28, mapY: 62 },
+  { id: 2, caption: '편의점 불빛이 유난히 반갑던 밤', tags: ['편의점', '밤산책', '불빛'], mood: '그리움', day: 1, date: '8/18(화)', mapX: 64, mapY: 40 },
+  { id: 3, caption: '처음 보는 골목 카페, 다음엔 들어가볼까', tags: ['카페', '골목', '발견'], mood: '설렘', day: 1, date: '8/18(화)', mapX: 45, mapY: 25 },
+  { id: 4, caption: '비 온 뒤 냄새, 이 계절이 좋다', tags: ['비', '흙냄새', '계절'], mood: '평온', day: 2, date: '8/19(수)', mapX: 72, mapY: 70 },
+  { id: 5, caption: '강아지랑 뛰어다닌 공원, 숨이 찼다', tags: ['공원', '강아지', '운동'], mood: '활기', day: 4, date: '8/21(금)', mapX: 38, mapY: 48 },
+  { id: 6, caption: '혼자 걷는 밤길, 노래 하나 들으며', tags: ['밤길', '노래', '혼자'], mood: '쓸쓸함', day: 5, date: '8/22(토)', mapX: 80, mapY: 55 },
+  { id: 7, caption: '동네 한 바퀴, 벚꽃이 다 지고 있었다', tags: ['벚꽃', '동네', '봄'], mood: '그리움', day: 6, date: '8/23(일)', mapX: 20, mapY: 30 },
+];
+
+class Component extends DCLogic {
+  state = {
+    view: this.props.entryScreen === '피드부터' ? 'app' : 'splash',
+    onboardIdx: 0,
+    activeTab: 'feed',
+    recordStep: 'start',
+    processingStep: 0,
+    draftCaption: '골목 사이로 비친 오후의 햇살',
+    draftTagsText: '오후, 햇살, 골목',
+    draftMood: '평온',
+    selectedPinId: null,
+    feedDetailId: null,
+    records: (this.props.seedSampleRecords ?? true) ? SAMPLE_RECORDS.slice() : [],
+    nextId: 8,
+  };
+
+  componentDidMount() {
+    if (this.state.view === 'splash') {
+      this._splashTimer = setTimeout(() => this.setState({ view: 'onboarding' }), 1400);
+    }
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this._splashTimer);
+    clearInterval(this._pTimer);
+  }
+
+  goOnboardNext = () => this.setState(s => s.onboardIdx < 2 ? { onboardIdx: s.onboardIdx + 1 } : { view: 'app' });
+  skipOnboarding = () => this.setState({ view: 'app' });
+  finishOnboarding = () => this.setState({ view: 'app' });
+
+  goFeed = () => this.setState({ activeTab: 'feed' });
+  goMap = () => this.setState({ activeTab: 'map' });
+  goDashboard = () => this.setState({ activeTab: 'dashboard' });
+  goRecord = () => this.setState({ activeTab: 'record', recordStep: 'start' });
+
+  startProcessingTimer() {
+    clearInterval(this._pTimer);
+    this._pTimer = setInterval(() => {
+      this.setState(s => {
+        if (s.processingStep >= 2) {
+          clearInterval(this._pTimer);
+          return { recordStep: 'result', processingStep: 0 };
+        }
+        return { processingStep: s.processingStep + 1 };
+      });
+    }, 800);
+  }
+  chooseCapture = () => { this.setState({ recordStep: 'processing', processingStep: 0 }); this.startProcessingTimer(); };
+  chooseGallery = () => { this.setState({ recordStep: 'processing', processingStep: 0 }); this.startProcessingTimer(); };
+  retake = () => this.setState({ recordStep: 'start' });
+  setDraftCaption = (e) => this.setState({ draftCaption: e.target.value });
+  setDraftTags = (e) => this.setState({ draftTagsText: e.target.value });
+  selectMood = (m) => this.setState({ draftMood: m });
+
+  saveRecord = () => {
+    const tags = this.state.draftTagsText.split(',').map(t => t.trim()).filter(Boolean);
+    const now = new Date();
+    const dayIdx = (now.getDay() + 6) % 7;
+    const newRec = {
+      id: this.state.nextId, caption: this.state.draftCaption, tags, mood: this.state.draftMood,
+      day: dayIdx, date: '오늘', mapX: 30 + Math.random() * 40, mapY: 30 + Math.random() * 40,
+    };
+    this.setState(s => ({
+      records: s.records.concat([newRec]), nextId: s.nextId + 1, recordStep: 'start',
+      draftCaption: '골목 사이로 비친 오후의 햇살', draftTagsText: '오후, 햇살, 골목', draftMood: '평온',
+      activeTab: 'feed',
+    }));
+  };
+
+  selectPin = (id) => this.setState({ selectedPinId: id });
+  closePinPopup = () => this.setState({ selectedPinId: null });
+  openFeedDetail = (id) => this.setState({ feedDetailId: id });
+  closeFeedDetail = () => this.setState({ feedDetailId: null });
+
+  renderVals() {
+    const s = this.state;
+    const activeColor = 'oklch(45% 0.1 150)';
+    const inactiveColor = 'oklch(58% 0.01 90)';
+    const filledStyle = (this.props.moodBadgeStyle ?? '채움') === '채움';
+    const records = s.records;
+    const total = records.length;
+
+    const feedRecords = records.slice().reverse().map(r => ({
+      ...r,
+      photoSlotId: 'photo-' + r.id,
+      moodBg: filledStyle ? moodBg(r.mood) : 'transparent',
+      moodText: filledStyle ? moodTextColor(r.mood) : moodTextColor(r.mood),
+      openDetail: () => this.openFeedDetail(r.id),
+    }));
+    const feedDetailRec = records.find(r => r.id === s.feedDetailId);
+    const feedDetail = feedDetailRec ? {
+      ...feedDetailRec, photoSlotId: 'photo-' + feedDetailRec.id,
+      moodBg: moodBg(feedDetailRec.mood), moodText: moodTextColor(feedDetailRec.mood),
+    } : null;
+
+    const pins = records.map(r => ({
+      ...r, photoSlotId: 'photo-' + r.id, pinColor: moodPin(r.mood),
+      onSelect: () => this.selectPin(r.id),
+    }));
+    const selRec = records.find(r => r.id === s.selectedPinId);
+    const selectedPinRecord = selRec ? {
+      ...selRec, photoSlotId: 'photo-' + selRec.id,
+      moodBg: moodBg(selRec.mood), moodText: moodTextColor(selRec.mood),
+    } : null;
+
+    const tagFreq = {};
+    records.forEach(r => r.tags.forEach(t => { tagFreq[t] = (tagFreq[t] || 0) + 1; }));
+    const tagCloud = Object.keys(tagFreq).sort((a, b) => tagFreq[b] - tagFreq[a]).map((t, i) => ({
+      text: t, size: Math.min(30, 14 + tagFreq[t] * 8),
+      weight: tagFreq[t] > 1 ? 700 : 500,
+      color: 'oklch(' + Math.max(30, 46 - i * 2) + '% 0.08 150)',
+    }));
+
+    const dayCounts = WEEKDAY_LABELS.map((_, i) => records.filter(r => r.day === i).length);
+    const maxCount = Math.max(1, ...dayCounts);
+    const weekdayBars = WEEKDAY_LABELS.map((day, i) => ({
+      day, count: dayCounts[i], heightPct: Math.max(6, (dayCounts[i] / maxCount) * 100),
+    }));
+
+    let cursor = 0;
+    const moodLegend = [];
+    const segments = [];
+    MOOD_ORDER.forEach(m => {
+      const count = records.filter(r => r.mood === m).length;
+      const pct = total ? (count / total) * 100 : 0;
+      moodLegend.push({ mood: m, color: moodSeg(m), count, pct: pct.toFixed(0) });
+      if (count > 0) {
+        segments.push(moodSeg(m) + ' ' + cursor + '% ' + (cursor + pct) + '%');
+        cursor += pct;
+      }
+    });
+    const donutGradient = segments.length ? 'conic-gradient(' + segments.join(', ') + ')' : 'oklch(90% 0.007 90)';
+
+    const moodOptions = MOOD_ORDER.map(m => {
+      const selected = s.draftMood === m;
+      return {
+        mood: m, onSelect: () => this.selectMood(m),
+        bg: selected ? moodSeg(m) : 'transparent',
+        text: selected ? 'white' : moodTextColor(m),
+        border: moodTextColor(m),
+      };
+    });
+
+    const tabTitleMap = { feed: '산책기록', map: '지도', dashboard: '대시보드', record: '기록하기' };
+
+    return {
+      isDark: s.view === 'splash',
+      isSplash: s.view === 'splash',
+      isOnboarding: s.view === 'onboarding',
+      isApp: s.view === 'app',
+      isSlide0: s.onboardIdx === 0,
+      isSlide1: s.onboardIdx === 1,
+      isSlide2: s.onboardIdx === 2,
+      isLastSlide: s.onboardIdx === 2,
+      isNotLastSlide: s.onboardIdx !== 2,
+      dot0Size: s.onboardIdx === 0 ? 22 : 6, dot0Color: s.onboardIdx === 0 ? activeColor : 'oklch(88% 0.007 90)',
+      dot1Size: s.onboardIdx === 1 ? 22 : 6, dot1Color: s.onboardIdx === 1 ? activeColor : 'oklch(88% 0.007 90)',
+      dot2Size: s.onboardIdx === 2 ? 22 : 6, dot2Color: s.onboardIdx === 2 ? activeColor : 'oklch(88% 0.007 90)',
+      goOnboardNext: this.goOnboardNext, skipOnboarding: this.skipOnboarding, finishOnboarding: this.finishOnboarding,
+      tabTitle: tabTitleMap[s.activeTab],
+      isFeedEmpty: feedRecords.length === 0, isFeedNotEmpty: feedRecords.length > 0,
+      isFeedTab: s.activeTab === 'feed', isMapTab: s.activeTab === 'map',
+      isDashboardTab: s.activeTab === 'dashboard', isRecordTab: s.activeTab === 'record',
+      feedRecords, feedDetail, closeFeedDetail: this.closeFeedDetail,
+      pins, selectedPinRecord, selectPin: this.selectPin, closePinPopup: this.closePinPopup,
+      tagCloud, weekdayBars, moodLegend, donutGradient, totalCount: total,
+      isRecordStart: s.recordStep === 'start', isRecordProcessing: s.recordStep === 'processing', isRecordResult: s.recordStep === 'result',
+      chooseCapture: this.chooseCapture, chooseGallery: this.chooseGallery, retake: this.retake,
+      processingText: PROCESSING_LABELS[s.processingStep],
+      pDot0: s.processingStep >= 0 ? activeColor : 'oklch(88% 0.007 90)',
+      pDot1: s.processingStep >= 1 ? activeColor : 'oklch(88% 0.007 90)',
+      pDot2: s.processingStep >= 2 ? activeColor : 'oklch(88% 0.007 90)',
+      draftCaption: s.draftCaption, setDraftCaption: this.setDraftCaption,
+      draftTagsText: s.draftTagsText, setDraftTags: this.setDraftTags,
+      moodOptions, saveRecord: this.saveRecord,
+      goFeed: this.goFeed, goMap: this.goMap, goRecord: this.goRecord, goDashboard: this.goDashboard,
+      feedColor: s.activeTab === 'feed' ? activeColor : inactiveColor,
+      mapColor: s.activeTab === 'map' ? activeColor : inactiveColor,
+      recordColor: s.activeTab === 'record' ? activeColor : inactiveColor,
+      dashColor: s.activeTab === 'dashboard' ? activeColor : inactiveColor,
+      showNavLabels: this.props.bottomNavLabels ?? true,
+    };
+  }
+}
+</script>
+</body>
+</html>
